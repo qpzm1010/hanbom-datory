@@ -1,0 +1,3951 @@
+/* ChatPage.css - 메인 페이지와 일관된 디자인 */
+.chat-container {
+  display: block; /* flex에서 block으로 변경 */
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f8f9ff;
+  font-family: 'Noto Sans KR', sans-serif;
+  position: relative;
+}
+
+/* 사이드바 스타일 */
+.sidebar {
+  position: fixed; /* absolute에서 fixed로 변경 */
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff !important; /* 강제로 흰색 배경 */
+  border-right: 1px solid rgba(107, 92, 246, 0.1);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.hide {
+  transform: translateX(-100%);
+}
+
+/* 사이드바 토글 버튼 - 백업 파일 스타일 적용 */
+.sidebar-toggle {
+  position: fixed; /* absolute에서 fixed로 변경 */
+  left: 290px; /* 기본적으로 사이드바 바로 옆에 위치 */
+  top: 20px;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 15;
+  transition: all 0.3s ease;
+}
+
+/* 사이드바가 숨겨졌을 때 토글 버튼 위치 조정 */
+.chat-container.sidebar-hidden .sidebar-toggle {
+  left: 20px;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(107, 92, 246, 0.1);
+  transform: scale(1.05);
+}
+
+.sidebar-toggle svg {
+  width: 24px;
+  height: 24px;
+  color: #6B5CF6;
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(107, 92, 246, 0.1);
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+}
+
+.sidebar-header h2.logo {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-header h2.logo:hover {
+  transform: scale(1.05);
+}
+
+.new-chat-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.new-chat-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.chat-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.chat-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.chat-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.chat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 15px; /* 세로 패딩을 12px에서 8px로 축소 */
+  border-radius: 12px;
+  margin-bottom: 6px; /* 마진도 8px에서 6px로 축소 */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* 흰색 배경으로 변경 */
+  background-color: #ffffff !important; /* 흰색 배경 */
+  border-left: 3px solid #e0e0e0; /* 연한 회색 테두리 */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* 연한 그림자 */
+  color: #333333 !important; /* 텍스트 색상 명시적 설정 */
+}
+
+.chat-item:hover {
+  background-color: rgba(128, 128, 128, 0.1); /* 호버 시 조금 더 진한 회색 */
+  border-left: 3px solid #bdbdbd; /* 호버 시 조금 더 진한 테두리 */
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 호버 시 더 진한 그림자 */
+}
+
+.chat-item.active {
+  background-color: rgba(107, 92, 246, 0.1);
+  border-left: 3px solid #6B5CF6;
+  box-shadow: 0 2px 5px rgba(107, 92, 246, 0.15);
+  padding: 8px 15px; /* 일반 채팅과 동일한 패딩으로 세로 길이 통일 */
+}
+
+.chat-item-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.chat-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: #424242 !important; /* 강제로 어두운 회색 */
+  font-size: 14px;
+}
+
+.chat-item.active .chat-title {
+  color: #6B5CF6;
+  font-weight: 600;
+}
+
+.chat-actions {
+  display: flex;
+  gap: 8px;
+  opacity: 1; /* 항상 보이도록 (조건부 렌더링으로 제어) */
+  transition: opacity 0.2s ease;
+}
+
+.edit-btn, .delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  color: #6B5CF6;
+}
+
+.edit-btn:hover {
+  background-color: rgba(107, 92, 246, 0.1);
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  color: #f44336;
+}
+
+.delete-btn:hover {
+  background-color: rgba(244, 67, 54, 0.1);
+  transform: scale(1.1);
+}
+
+.chat-title-edit {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+.chat-title-edit input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #6B5CF6;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 0 0 2px rgba(107, 92, 246, 0.1);
+  outline: none;
+}
+
+.chat-title-edit input:focus {
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 3px rgba(107, 92, 246, 0.2);
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-buttons button {
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.edit-buttons button:first-child {
+  color: white;
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+}
+
+.edit-buttons button:first-child:hover {
+  background: linear-gradient(135deg, #5a4de0 0%, #7a6be0 100%);
+  transform: translateY(-1px);
+}
+
+.edit-buttons button:last-child {
+  color: white;
+  background-color: #f44336;
+}
+
+.edit-buttons button:last-child:hover {
+  background-color: #e53935;
+  transform: translateY(-1px);
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(107, 92, 246, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.1) 0%, rgba(139, 124, 246, 0.05) 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(107, 92, 246, 0.2);
+  box-shadow: 0 2px 8px rgba(107, 92, 246, 0.1);
+}
+
+.user-details {
+  font-size: 14px;
+  color: #6B5CF6;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.footer-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.home-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(107, 92, 246, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-btn:hover {
+  background: linear-gradient(135deg, #5B4CF0 0%, #7B6CF0 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.3);
+}
+
+.home-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(107, 92, 246, 0.15);
+}
+
+.logout-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
+}
+
+.logout-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 채팅 영역 스타일 */
+.chat-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #fff;
+  margin-left: 280px; /* 기본적으로 사이드바 너비만큼 마진 */
+  transition: margin-left 0.3s ease;
+}
+
+/* 채팅 콘텐츠 영역 */
+.chat-content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+
+/* 사이드바가 숨겨졌을 때 채팅 영역이 전체 너비 사용 */
+.sidebar.hide ~ .chat-area {
+  margin-left: 0;
+}
+
+/* 사이드바가 숨겨졌을 때 입력창도 전체 너비 사용 */
+.chat-container.sidebar-hidden .input-area {
+  margin-left: 0;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 15px; /* 좌우 패딩 줄임 */
+  padding-top: 60px; /* 토글 버튼을 위한 추가 패딩 */
+  padding-bottom: 120px; /* 입력창 공간 확보 */
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9ff;
+  background-image: 
+    radial-gradient(circle at 25px 25px, rgba(107, 92, 246, 0.05) 2%, transparent 0%),
+    radial-gradient(circle at 75px 75px, rgba(107, 92, 246, 0.05) 2%, transparent 0%);
+  background-size: 100px 100px;
+  gap: 12px; /* 메시지 간 간격 조정 */
+}
+
+.messages-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.message {
+  max-width: 75%;
+  min-width: 100px; /* 최소 너비 설정 */
+  width: fit-content; /* 내용에 맞춰 크기 조절 */
+  margin-bottom: 40px; /* 복사 버튼 공간 확보 */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+  clear: both;
+}
+
+/* 메시지 호버 시 복사 버튼 표시 */
+.message:hover .copy-button {
+  opacity: 0.7;
+}
+
+.message .copy-button:hover {
+  opacity: 1 !important;
+}
+
+/* 메시지 헤더 (아이콘 + 이름) */
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.message-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.message-name {
+  color: #666;
+  font-weight: 600;
+}
+
+/* 사용자 메시지 헤더 */
+.message.user {
+  align-self: flex-end; /* 컨테이너 오른쪽 정렬 */
+  margin-left: auto; /* 메시지 전체를 오른쪽으로 */
+  margin-right: 0; /* 오른쪽 마진 제거 */
+  text-align: right; /* 텍스트 오른쪽 정렬 */
+}
+
+.message.user .message-header {
+  justify-content: flex-end !important;
+  text-align: right !important;
+  display: flex !important;
+  flex-direction: row-reverse !important; /* 아이콘과 이름 순서 바꾸기 */
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+/* 사용자 메시지 아바타를 오른쪽 끝으로 */
+.message.user .message-avatar {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%) !important;
+  color: white !important;
+  order: 1 !important; /* 아바타를 맨 오른쪽으로 */
+}
+
+/* 사용자 메시지 이름을 왼쪽으로 */
+.message.user .message-name {
+  color: #6B5CF6 !important;
+  direction: ltr !important;
+  order: 2 !important; /* 이름을 아바타 왼쪽으로 */
+  text-align: right !important;
+}
+
+/* 봇 메시지 헤더 */
+.message.bot {
+  align-self: flex-start; /* 컨테이너 왼쪽 정렬 */
+  margin-right: auto; /* 메시지 전체를 왼쪽으로 */
+  margin-left: 0; /* 왼쪽 마진 제거 */
+  text-align: left; /* 텍스트 왼쪽 정렬 */
+}
+
+.message.bot .message-header {
+  justify-content: flex-start;
+}
+
+.message.bot .message-avatar {
+  background: linear-gradient(135deg, #f8f9ff 0%, #e8e9ff 100%);
+  color: #6B5CF6;
+  border: 2px solid #6B5CF6;
+}
+
+.message.bot .message-name {
+  color: #6B5CF6;
+  font-weight: 700;
+}
+
+/* 메시지 내용 컨테이너 */
+.message-bubble {
+  padding: 15px 18px;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  max-width: 100%;
+  word-wrap: break-word;
+  display: inline-block; /* 기본적으로 내용에 맞춰 크기 조절 */
+  min-width: 60px; /* 최소 너비 설정 */
+}
+
+/* 사용자 메시지 말풍선 */
+.message.user .message-bubble {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+  color: white;
+  border-bottom-right-radius: 6px;
+  margin-left: 0; /* 왼쪽 마진 제거 */
+  margin-right: 0; /* 오른쪽 마진 제거 */
+  display: inline-block; /* 내용에 맞춰 크기 조절 */
+  text-align: left; /* 말풍선 내부 텍스트는 왼쪽 정렬 */
+  max-width: 100%;
+}
+
+/* 봇 메시지 말풍선 */
+.message.bot .message-bubble {
+  background-color: white;
+  color: #333;
+  border-left: 4px solid #6B5CF6;
+  border-bottom-left-radius: 6px;
+  padding: 15px 18px;
+  margin-right: 0; /* 오른쪽 마진 제거 */
+  margin-left: 0; /* 왼쪽 마진 제거 */
+  display: inline-block; /* 내용에 맞춰 크기 조절 */
+  text-align: left; /* 텍스트 왼쪽 정렬 */
+  max-width: 100%;
+}
+
+/* 복사 버튼 - 기본 (DATORY 메시지용, 왼쪽 배치) */
+.copy-button {
+  position: absolute;
+  bottom: -30px; /* 말풍선에서 적당한 거리 */
+  left: 0px; /* DATORY는 왼쪽에 배치 */
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  z-index: 2;
+}
+
+.copy-button:hover {
+  opacity: 1;
+  background-color: rgba(107, 92, 246, 0.1);
+  transform: scale(1.1);
+}
+
+.copy-button svg {
+  width: 16px;
+  height: 16px;
+  color: #6B5CF6;
+}
+
+.copy-button .copy-success {
+  color: #22c55e;
+}
+
+/* 사용자 메시지의 복사 버튼 - 오른쪽에 배치 */
+.message.user .copy-button {
+  background: transparent;
+  border: none;
+  right: 0px; /* 사용자 메시지는 오른쪽에 배치 */
+  left: auto;
+  bottom: -30px;
+  left: auto;
+  bottom: -40px; /* 말풍선에서 더욱 멀리 떨어뜨림 */
+}
+
+.message.user .copy-button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.message.user .copy-button svg {
+  color: #6B5CF6;
+}
+
+.message.user .copy-button .copy-success {
+  color: #22c55e;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-content {
+  word-break: break-word;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* 사용자 메시지 내용 스타일 */
+.message.user .message-content {
+  color: white;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* 봇 메시지 내용 스타일 */
+.message.bot .message-content {
+  color: #333;
+}
+
+/* 마크다운 스타일 */
+.message-content pre {
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 10px 0;
+  border-left: 3px solid #6B5CF6;
+}
+
+.message.user .message-content pre {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.message-content code {
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.message.user .message-content code {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.message-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 15px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.message-content th, .message-content td {
+  border: 1px solid #e0e0e0;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.message-content th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.message-content tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* 타이핑 효과 */
+.typing-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background-color: #6B5CF6;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s infinite;
+}
+
+/* 기존 blink 애니메이션 제거됨 - editingPulse로 대체 */
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+}
+
+.typing-indicator span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #6B5CF6;
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* 입력 영역 스타일 - 모든 화면에서 하단 고정 */
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-top: 1px solid rgba(107, 92, 246, 0.1);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  margin-left: 280px; /* 사이드바 너비만큼 마진 */
+  transition: margin-left 0.3s ease;
+}
+
+/* 입력창 컨테이너 - 높이 조정 */
+.input-container {
+  flex: 1;
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid rgba(107, 92, 246, 0.1);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  min-height: 52px; /* 버튼과 동일한 높이 */
+  display: flex;
+  align-items: stretch; /* 내부 요소가 전체 높이 사용 */
+}
+
+/* 전송 버튼 - 위치 정확히 맞춤 */
+.input-area button {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin: 0; /* 모든 마진 제거 */
+  align-self: center; /* 중앙 정렬 */
+}
+
+/* textarea 스타일 - 컨테이너에 맞게 조정 */
+.input-area textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: #1F2937;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  flex: 1; /* 컨테이너 내에서 확장 */
+  min-height: 20px; /* 최소 높이 설정 */
+}
+
+.input-area textarea::placeholder {
+  color: #9CA3AF;
+  font-style: normal;
+  transition: color 0.3s ease;
+}
+
+.input-area textarea:focus::placeholder {
+  color: #D1D5DB;
+  font-family: inherit;
+  line-height: 1.4;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  resize: none;
+  overflow-y: auto;
+}
+
+.input-area textarea:focus {
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 3px rgba(107, 92, 246, 0.2);
+}
+
+.input-area textarea:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+/* 전송 버튼 스타일 개선 */
+.input-area button {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(107, 92, 246, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* 버튼 크기 고정 */
+}
+
+.input-area button svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+/* 활성 상태 버튼 */
+.input-area button.active:hover {
+  background: linear-gradient(135deg, #5a4de0 0%, #7a6be0 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(107, 92, 246, 0.4);
+}
+
+.input-area button.active:hover svg {
+  transform: translateX(2px);
+}
+
+/* 비활성 상태 버튼 */
+.input-area button.disabled,
+.input-area button:disabled {
+  background: linear-gradient(135deg, #bdbdbd, #9e9e9e);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.input-area button.disabled:hover,
+.input-area button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 빈 채팅 상태 스타일 */
+.empty-chat-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  color: #757575;
+  animation: fadeIn 0.5s ease;
+}
+
+.empty-chat-icon {
+  margin-bottom: 20px;
+  color: #6B5CF6;
+  opacity: 0.7;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+.empty-chat-state h2 {
+  margin-bottom: 10px;
+  color: #424242;
+  font-weight: 500;
+}
+
+.empty-chat-state p {
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+/* 채팅 없음 메시지 */
+.no-chats-message {
+  padding: 20px;
+  text-align: center;
+  color: #757575;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 데스크톱 환경에서 토글 버튼 위치 조정 */
+@media (min-width: 769px) {
+  .chat-container {
+    display: block;
+    position: relative;
+  }
+  
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+  }
+  
+  .chat-area {
+    margin-left: 280px;
+    transition: margin-left 0.3s ease;
+  }
+  
+  /* 데스크톱에서 입력창 마진 */
+  .input-area {
+    margin-left: 280px;
+    transition: margin-left 0.3s ease;
+  }
+  
+  .sidebar.hide ~ .chat-area {
+    margin-left: 0;
+  }
+  
+  /* 사이드바 숨김 시 입력창 마진도 제거 */
+  .chat-container.sidebar-hidden .input-area {
+    margin-left: 0;
+  }
+  
+  /* 데스크톱에서 토글 버튼 스타일 재정의 */
+  .sidebar-toggle {
+    background: white;
+    color: #6B5CF6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    backdrop-filter: none;
+  }
+  
+  .sidebar-toggle svg {
+    color: #6B5CF6;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* 모바일 반응형 디자인 */
+@media (max-width: 768px) {
+  .chat-container {
+    display: block;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  /* 모바일에서 메시지 최대 너비 조정 */
+  .message {
+    max-width: 85%; /* 모바일에서 조금 더 넓게 */
+  }
+  
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 70vw;
+    max-width: 280px;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+    background: white;
+  }
+  
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  
+  /* 사이드바 오버레이 */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .chat-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0; /* 모바일에서는 항상 마진 0 */
+  }
+  
+  /* 모바일에서 토글 버튼 위치 - 데스크톱과 동일한 로직 */
+  .sidebar-toggle {
+    position: fixed !important;
+    top: 15px;
+    left: 20px; /* 기본 위치 */
+    z-index: 1001;
+    background: white; /* 데스크톱과 동일한 흰색 배경 */
+    color: #6B5CF6; /* 데스크톱과 동일한 보라색 아이콘 */
+    border-radius: 50%; /* 데스크톱과 동일한 원형 */
+    padding: 0; /* 패딩 제거 */
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* 데스크톱과 동일한 그림자 */
+    backdrop-filter: none; /* 블러 효과 제거 */
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* 모바일에서 사이드바가 열려있을 때 토글 버튼 위치 */
+  .chat-container:not(.sidebar-hidden) .sidebar-toggle {
+    left: calc(70vw + 10px); /* 사이드바 너비 + 여백 */
+    max-left: 290px; /* 최대 위치 제한 */
+  }
+  
+  /* 모바일에서 사이드바가 닫혀있을 때 토글 버튼 위치 */
+  .chat-container.sidebar-hidden .sidebar-toggle {
+    left: 15px;
+  }
+  
+  .sidebar-toggle:hover {
+    background: rgba(107, 92, 246, 0.1); /* 데스크톱과 동일한 호버 효과 */
+    transform: scale(1.05);
+  }
+  
+  .sidebar-toggle svg {
+    width: 24px; /* 데스크톱과 동일한 크기 */
+    height: 24px;
+    color: #6B5CF6; /* 데스크톱과 동일한 보라색 */
+  }
+  
+  .messages-container {
+    flex: 1;
+    padding: 80px 15px 100px 15px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* 입력 영역 반응형 - 정렬 정확히 맞춤 */
+  .input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin-left: 0; /* 모바일에서는 마진 제거 */
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-top: 1px solid rgba(107, 92, 246, 0.15);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    gap: 10px;
+    align-items: center; /* 중앙 정렬 */
+  }
+  
+  .input-container {
+    border-radius: 14px;
+    min-height: 48px; /* 모바일에서 버튼과 맞춤 */
+    align-items: stretch; /* 내부 요소 전체 높이 사용 */
+  }
+  
+  .input-area textarea {
+    font-size: 16px; /* 모바일에서 줌 방지 */
+    padding: 14px 18px;
+    min-height: 16px; /* 모바일 최소 높이 */
+  }
+  
+  .input-area button {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    align-self: center; /* 중앙 정렬 */
+    margin: 0; /* 마진 제거 */
+  }
+  
+  .input-area button svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .input-status,
+  .char-count {
+    font-size: 10px;
+    bottom: -20px;
+  }
+  
+  .sidebar-footer {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .user-info {
+    padding: 10px 14px;
+  }
+  
+  .user-details {
+    font-size: 13px;
+  }
+  
+  .footer-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .home-btn,
+  .logout-btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 75vw;
+    max-width: 300px;
+  }
+  
+  /* 작은 화면에서 사이드바가 열려있을 때 토글 버튼 위치 */
+  .chat-container:not(.sidebar-hidden) .sidebar-toggle {
+    left: calc(75vw + 10px); /* 사이드바 너비 + 여백 */
+    max-left: 310px; /* 최대 위치 제한 */
+  }
+  
+  .sidebar-footer {
+    padding: 14px;
+    gap: 10px;
+  }
+  
+  .user-info {
+    padding: 8px 12px;
+  }
+  
+  .user-details {
+    font-size: 12px;
+  }
+  
+  .home-btn,
+  .logout-btn {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+}
+/* 기존 스타일 유지하면서 추가 */
+
+/* 메시지 구분선 추가 */
+.message {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.message::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(107, 92, 246, 0.1);
+}
+
+/* 채팅 검색 및 정렬 컨트롤 - 개선된 버전 */
+.chat-controls {
+  padding: 16px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+  border-bottom: 1px solid rgba(107, 92, 246, 0.1);
+  box-shadow: 0 2px 8px rgba(107, 92, 246, 0.05);
+}
+
+/* 검색 박스 - 아이콘 오른쪽 배치 */
+.search-box {
+  margin-bottom: 16px;
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 16px;
+  border: 2px solid rgba(107, 92, 246, 0.1);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.search-box:hover {
+  border-color: rgba(107, 92, 246, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.search-box:focus-within {
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 4px rgba(107, 92, 246, 0.1), 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 16px 52px 16px 20px; /* 오른쪽 패딩 증가, 왼쪽 패딩 감소 */
+  border: none;
+  background: transparent;
+  color: #1F2937;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.search-box input::placeholder {
+  color: #9CA3AF;
+  font-weight: 400;
+  font-style: normal;
+  transition: color 0.3s ease;
+}
+
+.search-box:focus-within input::placeholder {
+  color: #D1D5DB;
+}
+
+/* 검색 아이콘 - 오른쪽으로 이동 */
+.search-icon {
+  position: absolute;
+  right: 18px; /* left에서 right로 변경 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #9CA3AF;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.search-box:focus-within .search-icon {
+  color: #6B5CF6;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.sort-control {
+  position: relative;
+}
+
+.sort-control select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(107, 92, 246, 0.1);
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  padding-right: 44px;
+}
+
+.sort-control select:focus {
+  outline: none;
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 3px rgba(107, 92, 246, 0.1);
+}
+
+.sort-control select:hover {
+  border-color: rgba(107, 92, 246, 0.3);
+}
+
+/* 검색 결과 정보 */
+.search-results-info {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: rgba(107, 92, 246, 0.05);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #6B5CF6;
+  text-align: center;
+}
+
+/* 검색 결과가 없을 때 */
+.no-search-results {
+  padding: 24px;
+  text-align: center;
+  color: #9CA3AF;
+}
+
+.no-search-results .icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.no-search-results h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.no-search-results p {
+  margin: 0;
+  font-size: 14px;
+}
+/* 메인 컨텐츠 영역 - 사이드바와의 간격 조정 */
+.main-content {
+  margin-left: 280px; /* 사이드바 너비와 동일하게 */
+  height: 100vh;
+  transition: margin-left 0.3s ease;
+  background-color: #ffffff;
+}
+
+.sidebar-hidden .main-content {
+  margin-left: 0;
+}
+
+/* 메시지 구분선 */
+.message {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.message::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(107, 92, 246, 0.1);
+}
+
+/* 채팅 검색 및 정렬 컨트롤 */
+.chat-controls {
+  padding: 12px;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(107, 92, 246, 0.1);
+}
+
+.search-box {
+  margin-bottom: 8px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(107, 92, 246, 0.2);
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #f8f9ff;
+}
+
+.sort-control select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(107, 92, 246, 0.2);
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #f8f9ff;
+  cursor: pointer;
+}
+/* 채팅 아이템 개선된 스타일 */
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 4px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #374151 !important;
+  position: relative;
+  border: 2px solid transparent;
+  background-color: #ffffff !important; /* 강제로 흰색 배경 */
+}
+
+.chat-item:not(.favorite):hover {
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.05) 0%, rgba(139, 124, 246, 0.05) 100%);
+  border-color: rgba(107, 92, 246, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.1);
+}
+
+.chat-item.active {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+  color: white;
+  border-color: #6B5CF6;
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+.chat-item.active:hover {
+  background: linear-gradient(135deg, #5B4CE6 0%, #7B6CF6 100%);
+  transform: translateY(-2px);
+}
+
+/* 채팅 아이콘 개선 */
+.chat-icon {
+  font-size: 18px;
+  color: #9CA3AF;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.chat-item:not(.favorite):hover .chat-icon {
+  color: #6B5CF6;
+  transform: scale(1.1);
+}
+
+/* 선택된 일반 채팅방 호버 시 아이콘은 흰색 유지 */
+.chat-item:not(.favorite).active:hover .chat-icon {
+  color: white !important;
+  transform: scale(1.1);
+}
+
+/* 선택된 일반 채팅방 호버 시 텍스트도 흰색 유지 */
+.chat-item:not(.favorite).active:hover .chat-title,
+.chat-item:not(.favorite).active:hover .chat-preview,
+.chat-item:not(.favorite).active:hover .chat-time {
+  color: white !important;
+}
+
+.chat-item.active .chat-icon {
+  color: white;
+  transform: scale(1.1);
+}
+
+/* 채팅 제목 개선 */
+.chat-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+}
+
+.chat-item.active .chat-title {
+  font-weight: 600;
+  color: white;
+}
+
+/* 채팅 아이템 컨텐츠 */
+.chat-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 채팅 액션 버튼들 개선 - z-index 추가 */
+.chat-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  z-index: 3; /* 상태 표시보다 위 레이어 */
+  position: relative;
+}
+
+.chat-item:not(.favorite):hover .chat-actions {
+  opacity: 1;
+}
+
+.chat-item.active .chat-actions {
+  opacity: 1;
+}
+
+.chat-actions button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #6B5CF6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.chat-actions button:hover {
+  background-color: rgba(107, 92, 246, 0.1);
+  transform: scale(1.1);
+}
+
+.chat-item.active .chat-actions button {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.chat-item.active .chat-actions button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 채팅 제목 편집 개선 */
+.chat-title-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.chat-title-edit input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chat-title-edit input:focus {
+  outline: none;
+  border-color: white;
+  background-color: white;
+}
+
+.chat-title-edit button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.chat-title-edit button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* 채팅 상태 표시 - 위치 조정으로 버튼 겹침 방지 */
+.chat-status {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10B981;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 1; /* 버튼보다 아래 레이어 */
+}
+
+.chat-item.active .chat-status {
+  opacity: 1;
+  background-color: #34D399;
+}
+
+/* 활성 채팅에서 액션 버튼이 있을 때 상태 표시 숨김 */
+.chat-item.active:hover .chat-status {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* 채팅 미리보기 텍스트 */
+.chat-preview {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.chat-item.active .chat-preview {
+  color: rgba(255, 255, 255, 0.8);
+}
+/* 채팅 목록 개선 */
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 92, 246, 0.3) transparent;
+}
+
+.chat-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-list::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 92, 246, 0.3);
+  border-radius: 3px;
+}
+
+.chat-list::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 92, 246, 0.5);
+}
+
+/* 채팅 정보 컨테이너 */
+.chat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 빈 채팅 메시지 개선 */
+.no-chats-message {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9CA3AF;
+}
+
+.no-chats-message p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.no-chats-message p:first-child {
+  font-weight: 600;
+  color: #6B5CF6;
+}
+/* 부드러운 애니메이션 효과 */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(107, 92, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(107, 92, 246, 0.4);
+  }
+}
+
+.chat-item {
+  animation: slideInFromLeft 0.3s ease-out;
+}
+
+.chat-item.active {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* 로딩 상태 표시 */
+.chat-item.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.chat-item.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 선택된 채팅 강조 효과 */
+.chat-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.8));
+  border-radius: 0 2px 2px 0;
+}
+/* 채팅 이름 편집 UI - 반투명 배경 복원 */
+.chat-title-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.95); /* 반투명 배경 복원 */
+  border-radius: 8px;
+  backdrop-filter: blur(10px); /* 블러 효과 복원 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 그림자 복원 */
+  margin: 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* 상단 영역: 입력창과 문자 카운터 완전 분리 */
+.edit-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+/* 입력창 컨테이너 - 전체 너비 사용 */
+.input-container {
+  display: flex;
+  width: 100%;
+}
+
+/* 카운터 컨테이너 - 모든 배경 속성 완전 제거 */
+.counter-container {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  padding-right: 4px; /* 약간의 여백 */
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.chat-title-edit input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid rgba(107, 92, 246, 0.3);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1F2937;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.chat-title-edit input:focus {
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 3px rgba(107, 92, 246, 0.1);
+}
+
+.chat-title-edit input.invalid {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.chat-title-edit input.valid {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* 문자수 카운터 - 모든 배경 완전 제거 */
+.char-counter {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B7280;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.char-counter.warning {
+  color: #D97706;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.char-counter.error {
+  color: #DC2626;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 하단 영역: 버튼과 힌트 */
+.edit-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.save-btn, .cancel-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.save-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.4);
+}
+
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  color: white;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+.cancel-btn:hover {
+  background: linear-gradient(135deg, #DC2626, #B91C1C);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+}
+
+.edit-hint {
+  font-size: 11px;
+  color: #9CA3AF;
+  flex: 1;
+  text-align: left;
+}
+
+.edit-hint.error {
+  color: #EF4444;
+}
+
+/* 편집 중인 채팅 아이템 조정 */
+.chat-item.editing {
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.1), rgba(139, 124, 246, 0.1));
+  border-color: rgba(107, 92, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.2);
+  padding: 12px;
+  margin: 6px;
+  align-items: flex-start;
+}
+
+.chat-item.editing .chat-icon {
+  color: #6B5CF6;
+  animation: pulse 2s infinite;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.chat-item.editing .chat-info {
+  flex: 1;
+  width: 100%;
+}
+
+/* 편집 모드 애니메이션 */
+@keyframes editModeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-title-edit {
+  animation: editModeSlideIn 0.3s ease-out;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 640px) {
+  .chat-title-edit {
+    padding: 10px;
+    gap: 6px;
+  }
+  
+  .chat-title-edit input {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  
+  .save-btn, .cancel-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .edit-input-row {
+    gap: 4px;
+  }
+  
+  .counter-container {
+    padding-right: 2px;
+  }
+  
+  .chat-title-edit input {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  
+  .char-counter {
+    font-size: 10px;
+    padding: 0; /* 패딩 제거 */
+  }
+  
+  .edit-hint {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-title-edit {
+    padding: 8px;
+    gap: 4px;
+  }
+  
+  .edit-input-row {
+    gap: 3px;
+  }
+  
+  .input-container {
+    gap: 6px;
+  }
+  
+  .counter-container {
+    padding-right: 1px;
+  }
+  
+  .edit-bottom-row {
+    gap: 6px;
+  }
+  
+  .chat-title-edit input {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .save-btn, .cancel-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  
+  .char-counter {
+    font-size: 9px;
+    padding: 0; /* 패딩 제거 */
+  }
+  
+  .edit-hint {
+    font-size: 9px;
+  }
+}
+
+/* 기존 중복 스타일 제거됨 - 새로운 편집 UI로 대체 */
+
+/* 편집 힌트와 카운터 위치 재조정 */
+.edit-hint {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  right: 0;
+  font-size: 9px;
+  color: #9CA3AF;
+  text-align: center; /* 중앙 정렬 */
+  opacity: 0.8;
+  animation: fadeInUp 0.3s ease-out;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.char-counter {
+  position: absolute;
+  bottom: -16px;
+  right: 0;
+  font-size: 9px;
+  color: #9CA3AF;
+  white-space: nowrap;
+}
+
+.char-counter.warning {
+  color: #F59E0B;
+}
+
+.char-counter.error {
+  color: #EF4444;
+}
+
+/* 편집 모드가 아닐 때 기본 레이아웃 */
+.chat-item:not(.editing) .chat-item-content {
+  align-items: center;
+}
+
+.chat-item:not(.editing) .chat-info {
+  overflow: hidden;
+}
+
+/* 반응형 조정 */
+@media (max-width: 640px) {
+  .chat-title-edit {
+    gap: 4px;
+    padding: 4px;
+  }
+  
+  .chat-title-edit-container {
+    max-width: calc(100% - 50px);
+  }
+  
+  .chat-title-edit input {
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+  
+  .edit-btn, .save-btn, .cancel-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  
+  .chat-item.editing {
+    padding: 8px;
+  }
+  
+  .chat-item.editing .chat-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-title-edit {
+    gap: 3px;
+    padding: 3px;
+  }
+  
+  .chat-title-edit-container {
+    max-width: calc(100% - 45px);
+  }
+  
+  .chat-title-edit input {
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+  
+  .edit-buttons {
+    gap: 2px;
+  }
+  
+  .edit-btn, .save-btn, .cancel-btn {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+  
+  .chat-item.editing {
+    padding: 6px;
+  }
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  color: white;
+  box-shadow: 0 1px 3px rgba(239, 68, 68, 0.3);
+}
+
+.cancel-btn:hover {
+  background: linear-gradient(135deg, #DC2626, #B91C1C);
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+
+/* 편집 중인 채팅 아이템 스타일 조정 */
+.chat-item.editing {
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.1), rgba(139, 124, 246, 0.1));
+  border-color: rgba(107, 92, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.2);
+  padding: 8px 12px; /* 편집 모드일 때 패딩 조정 */
+}
+
+.chat-item.editing .chat-icon {
+  color: #6B5CF6;
+  animation: pulse 2s infinite;
+}
+
+/* 편집 상태 표시 - 크기와 위치 통일 */
+.editing-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px; /* 일반 상태와 동일한 크기 */
+  height: 8px;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  border-radius: 50%;
+  animation: editingPulse 2s infinite;
+  z-index: 2; /* 일반 상태보다 위 레이어 */
+}
+
+/* 편집 상태 애니메이션 개선 */
+@keyframes editingPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* 키보드 단축키 힌트 - 위치 조정 */
+.edit-hint {
+  position: absolute;
+  bottom: -20px;
+  left: 8px;
+  right: 8px;
+  font-size: 9px;
+  color: #9CA3AF;
+  text-align: center;
+  opacity: 0.8;
+  animation: fadeInUp 0.3s ease-out;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 문자 수 카운터 - 위치 조정 */
+.chat-title-edit-container {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.char-counter {
+  position: absolute;
+  bottom: -16px;
+  right: 0;
+  font-size: 9px;
+  color: #9CA3AF;
+  white-space: nowrap;
+}
+
+.char-counter.warning {
+  color: #F59E0B;
+}
+
+.char-counter.error {
+  color: #EF4444;
+}
+
+/* 채팅 정보 컨테이너 조정 */
+.chat-info {
+  flex: 1;
+  min-width: 0; /* 텍스트가 잘릴 수 있도록 */
+  overflow: hidden;
+}
+
+/* 채팅 아이템 컨텐츠 조정 */
+.chat-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 반응형 편집 UI - 더 세밀한 조정 */
+@media (max-width: 640px) {
+  .chat-title-edit {
+    gap: 4px;
+    padding: 4px 6px;
+    margin: 0 -2px;
+  }
+  
+  .chat-title-edit input {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  
+  .edit-btn, .save-btn, .cancel-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  
+  .edit-hint {
+    font-size: 8px;
+    bottom: -18px;
+  }
+  
+  .char-counter {
+    font-size: 8px;
+    bottom: -14px;
+  }
+  
+  .chat-item.editing {
+    padding: 6px 8px;
+  }
+}
+
+/* 매우 작은 화면에서의 추가 조정 */
+@media (max-width: 480px) {
+  .chat-title-edit {
+    gap: 3px;
+    padding: 3px 4px;
+  }
+  
+  .chat-title-edit input {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  
+  .edit-buttons {
+    gap: 2px;
+  }
+  
+  .edit-btn, .save-btn, .cancel-btn {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+}
+/* 입력 검증 스타일 */
+.chat-title-edit input.invalid {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.chat-title-edit input.valid {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* 문자 수 카운터 */
+.char-counter {
+  position: absolute;
+  bottom: -18px;
+  right: 0;
+  font-size: 10px;
+  color: #9CA3AF;
+}
+
+.char-counter.warning {
+  color: #F59E0B;
+}
+
+.char-counter.error {
+  color: #EF4444;
+}
+
+/* 편집 모드 컨테이너 */
+.chat-title-edit-container {
+  position: relative;
+  flex: 1;
+}
+
+/* 저장 버튼 비활성화 상태 */
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.save-btn:disabled:hover {
+  transform: none !important;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3) !important;
+}
+/* 사이드바 패딩 조정 */
+.sidebar {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid rgba(107, 92, 246, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* 채팅 목록 패딩 조정 */
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 4px; /* 좌우 패딩 줄임 */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 92, 246, 0.3) transparent;
+}
+
+/* 채팅 아이템 마진 조정 */
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px; /* 좌우 패딩 조정 */
+  margin: 4px 4px; /* 마진 줄임 */
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #374151;
+  position: relative;
+  border: 2px solid transparent;
+  background-color: #ffffff;
+}
+/* 편집 모드 전용 레이아웃 조정 */
+.chat-item.editing {
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.1), rgba(139, 124, 246, 0.1));
+  border-color: rgba(107, 92, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.2);
+  padding: 8px 8px; /* 편집 모드일 때 패딩 최소화 */
+  margin: 4px 2px; /* 마진도 최소화 */
+}
+
+.chat-item.editing .chat-item-content {
+  gap: 8px; /* 아이콘과 편집 UI 간격 줄임 */
+}
+
+.chat-item.editing .chat-icon {
+  color: #6B5CF6;
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+  width: 16px; /* 아이콘 크기 약간 줄임 */
+}
+
+/* 편집 UI 오버플로우 방지 */
+.chat-title-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 0 -4px; /* 좌우 여백 확보 */
+  min-width: 0; /* flex 아이템이 축소될 수 있도록 */
+  max-width: 100%; /* 최대 너비 제한 */
+  overflow: hidden; /* 오버플로우 숨김 */
+}
+
+/* 편집 중일 때 액션 버튼 숨김 */
+.chat-item.editing .chat-actions {
+  display: none;
+}
+
+/* 편집 힌트 위치 조정 */
+.chat-item.editing .edit-hint {
+  position: absolute;
+  bottom: -18px;
+  left: 24px; /* 아이콘 너비만큼 들여쓰기 */
+  right: 8px;
+  font-size: 9px;
+  color: #9CA3AF;
+  text-align: left;
+  opacity: 0.8;
+  animation: fadeInUp 0.3s ease-out;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 문자 카운터 위치 조정 */
+.chat-item.editing .char-counter {
+  position: absolute;
+  bottom: -16px;
+  right: 8px;
+  font-size: 9px;
+  color: #9CA3AF;
+  white-space: nowrap;
+}
+
+/* 편집 모드 애니메이션 개선 */
+@keyframes editModeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-5px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.chat-title-edit {
+  animation: editModeSlideIn 0.2s ease-out;
+}
+/* 채팅 아이템 전체 레이아웃 균형 조정 */
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px; /* 좌우 패딩 증가 */
+  margin: 4px 8px; /* 좌우 마진 증가 */
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #374151;
+  position: relative;
+  border: 2px solid transparent;
+  background-color: #ffffff;
+}
+
+/* 편집 모드일 때 특별한 레이아웃 */
+.chat-item.editing {
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.1), rgba(139, 124, 246, 0.1));
+  border-color: rgba(107, 92, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.2);
+  padding: 12px 12px; /* 편집 모드에서도 충분한 패딩 */
+  margin: 4px 6px;
+  align-items: flex-start; /* 상단 정렬로 변경 */
+}
+
+/* 채팅 아이템 컨텐츠 */
+.chat-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%; /* 전체 너비 사용 */
+}
+
+.chat-item.editing .chat-item-content {
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+/* 채팅 아이콘 */
+.chat-icon {
+  font-size: 18px;
+  color: #9CA3AF;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.chat-item.editing .chat-icon {
+  color: #6B5CF6;
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+  font-size: 16px;
+  margin-top: 4px; /* 입력창과 정렬 */
+}
+
+/* 채팅 정보 컨테이너 */
+.chat-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.chat-item.editing .chat-info {
+  overflow: visible;
+  position: relative;
+  width: 100%;
+}
+
+/* 편집 UI 전체 컨테이너 - 상단 패딩 증가 */
+.chat-title-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%; /* 전체 너비 사용 */
+  padding: 24px 8px 8px 8px; /* 상단 패딩 증가 */
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  min-width: 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* 입력 컨테이너 - 상단 여백 추가 */
+.chat-title-edit-container {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px; /* 버튼과의 간격 */
+  margin-top: 20px; /* 카운터 공간 확보 */
+}
+
+.chat-title-edit input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid rgba(107, 92, 246, 0.3);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1F2937;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* 편집 버튼들 */
+.edit-buttons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.save-btn, .cancel-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* 편집 힌트 중앙 정렬 */
+.edit-hint {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  color: #9CA3AF;
+  text-align: center;
+  opacity: 0.8;
+  animation: fadeInUp 0.3s ease-out;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 문자 카운터 - 위쪽으로 이동하여 버튼 겹침 방지 */
+.char-counter {
+  position: absolute;
+  top: -18px; /* 아래쪽에서 위쪽으로 이동 */
+  right: 0;
+  font-size: 10px;
+  color: #9CA3AF;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 4px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.char-counter.warning {
+  color: #F59E0B;
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.char-counter.error {
+  color: #EF4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 반응형 조정 */
+@media (max-width: 640px) {
+  .chat-item {
+    padding: 10px 12px;
+    margin: 4px 6px;
+  }
+  
+  .chat-item.editing {
+    padding: 10px 8px;
+    margin: 4px 4px;
+  }
+  
+  .chat-title-edit {
+    gap: 6px;
+    padding: 20px 6px 6px 6px; /* 상단 패딩 유지 */
+  }
+  
+  .chat-title-edit-container {
+    margin-right: 6px;
+    margin-top: 18px; /* 반응형에서 카운터 공간 */
+  }
+  
+  .chat-title-edit input {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .save-btn, .cancel-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-item {
+    padding: 8px 10px;
+    margin: 4px 4px;
+  }
+  
+  .chat-item.editing {
+    padding: 8px 6px;
+    margin: 4px 2px;
+  }
+  
+  .chat-title-edit {
+    gap: 4px;
+    padding: 18px 4px 4px 4px; /* 상단 패딩 유지 */
+  }
+  
+  .chat-title-edit-container {
+    margin-top: 16px; /* 작은 화면에서 카운터 공간 */
+  }
+  
+  .chat-title-edit input {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  
+  .save-btn, .cancel-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}
+/* 대안 1: 입력창 내부 우측에 배치 (주석 처리) */
+/*
+.input-container {
+  position: relative;
+}
+
+.char-counter {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: rgba(248, 250, 252, 0.9);
+  backdrop-filter: blur(4px);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid #E2E8F0;
+}
+*/
+
+/* 대안 2: 입력창과 같은 줄에 우측 배치 */
+/*
+.edit-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.input-container {
+  flex: 1;
+}
+
+.char-counter {
+  margin-bottom: 2px;
+}
+*/
+
+/* 현재 적용된 스타일: 입력창 아래 우측 */
+/* 입력창 상태 표시 */
+.input-status {
+  position: absolute;
+  bottom: -24px;
+  left: 20px;
+  font-size: 11px;
+  color: #6B7280;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.input-container:focus-within .input-status {
+  opacity: 1;
+}
+
+/* 문자 수 카운터 - AI 응답 중에도 표시 */
+.char-count {
+  position: absolute;
+  bottom: -24px;
+  right: 20px;
+  font-size: 11px;
+  color: #9CA3AF;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.input-container:focus-within .char-count,
+.input-area.generating .char-count,
+.input-area.typing .char-count {
+  opacity: 1;
+}
+
+/* AI 응답 생성 중 문자 수 카운터 색상 */
+.input-area.generating .char-count {
+  color: #3B82F6;
+}
+
+/* 타이핑 중에는 기본 색상 유지 */
+.input-area.typing .char-count {
+  color: #9CA3AF; /* 기본 회색으로 변경 */
+}
+
+/* 전송 버튼 스타일 개선 */
+.input-area button {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.input-area button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.input-area button:hover::before {
+  opacity: 1;
+}
+
+.input-area button svg {
+  width: 22px;
+  height: 22px;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+/* 활성 상태 버튼 */
+.input-area button.active {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 50%, #A78BFA 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.3);
+}
+
+.input-area button.active:hover {
+  background: linear-gradient(135deg, #5B4CE6 0%, #7B6CE6 50%, #9775EA 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(107, 92, 246, 0.4);
+}
+
+.input-area button.active:hover svg {
+  transform: translateX(2px) scale(1.1);
+}
+
+.input-area button.active:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.3);
+}
+
+/* 비활성 상태 버튼 */
+.input-area button.disabled,
+.input-area button:disabled {
+  background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+  color: #9CA3AF;
+  cursor: not-allowed;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-area button.disabled:hover,
+.input-area button:disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 타이핑 중 애니메이션 */
+.input-area.typing .input-container {
+  border-color: #F59E0B;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+}
+
+.input-area.typing .input-container::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 18px;
+  background: linear-gradient(45deg, #F59E0B, #EAB308, #F59E0B);
+  background-size: 200% 200%;
+  animation: gradientShift 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 비활성화된 입력창 스타일 */
+.input-area textarea:disabled {
+  background-color: #F9FAFB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.input-area.typing textarea {
+  color: #6B7280;
+}
+.input-area:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(107, 92, 246, 0.3) 20%, 
+    rgba(107, 92, 246, 0.5) 50%, 
+    rgba(107, 92, 246, 0.3) 80%, 
+    transparent 100%
+  );
+}
+
+.input-container:hover {
+  border-color: rgba(107, 92, 246, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.input-container:focus-within {
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 4px rgba(107, 92, 246, 0.1), 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+/* 검색 결과 카운터 - 아이콘 오른쪽 배치에 맞게 조정 */
+.search-results-count {
+  position: absolute;
+  right: 50px; /* 아이콘 왼쪽에 배치 */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B5CF6;
+  background: rgba(107, 92, 246, 0.1);
+  padding: 4px 8px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.search-box.has-results .search-results-count {
+  opacity: 1;
+}
+
+/* 검색 클리어 버튼 - 아이콘 왼쪽에 배치 */
+.search-clear {
+  position: absolute;
+  right: 80px; /* 아이콘과 카운터 왼쪽에 배치 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: rgba(156, 163, 175, 0.15);
+  color: #6B7280;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.search-box.has-search .search-clear {
+  opacity: 1;
+}
+
+.search-clear:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.search-clear:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* 검색 결과가 있을 때 요소들 위치 조정 */
+.search-box.has-results.has-search .search-results-count {
+  right: 50px; /* 아이콘 왼쪽 */
+}
+
+.search-box.has-results.has-search .search-clear {
+  right: 85px; /* 카운터 왼쪽 */
+}
+
+/* 검색 결과만 있을 때 (클리어 버튼 없음) */
+.search-box.has-results:not(.has-search) .search-results-count {
+  right: 50px; /* 아이콘 바로 왼쪽 */
+}
+/* 검색 박스 반응형 - 아이콘 오른쪽 배치 */
+@media (max-width: 768px) {
+  .search-box {
+    margin-bottom: 12px;
+    border-radius: 14px;
+  }
+  
+  .search-box input {
+    padding: 14px 48px 14px 18px; /* 오른쪽 패딩 증가, 왼쪽 패딩 감소 */
+    font-size: 16px; /* 모바일 줌 방지 */
+  }
+  
+  .search-icon {
+    right: 16px; /* 오른쪽 유지 */
+    width: 16px;
+    height: 16px;
+  }
+  
+  .search-results-count {
+    font-size: 10px;
+    padding: 3px 6px;
+    right: 45px; /* 아이콘 왼쪽 */
+  }
+  
+  .search-clear {
+    width: 22px;
+    height: 22px;
+    right: 70px; /* 카운터 왼쪽 */
+    font-size: 12px;
+  }
+  
+  /* 모바일에서 요소들 위치 조정 */
+  .search-box.has-results.has-search .search-results-count {
+    right: 45px;
+  }
+  
+  .search-box.has-results.has-search .search-clear {
+    right: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-box {
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+  
+  .search-box input {
+    padding: 12px 44px 12px 16px; /* 오른쪽 패딩 증가, 왼쪽 패딩 감소 */
+    font-size: 16px;
+  }
+  
+  .search-icon {
+    right: 14px; /* 오른쪽 유지 */
+    width: 14px;
+    height: 14px;
+  }
+  
+  .search-results-count {
+    font-size: 9px;
+    padding: 2px 5px;
+    right: 40px; /* 아이콘 왼쪽 */
+  }
+  
+  .search-clear {
+    width: 20px;
+    height: 20px;
+    right: 65px; /* 카운터 왼쪽 */
+    font-size: 11px;
+  }
+  
+  /* 작은 화면에서 요소들 위치 조정 */
+  .search-box.has-results.has-search .search-results-count {
+    right: 40px;
+  }
+  
+  .search-box.has-results.has-search .search-clear {
+    right: 70px;
+  }
+}
+/* AI 응답 생성 인디케이터 */
+.generating-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: #6B7280;
+  font-size: 14px;
+}
+
+.generating-text {
+  font-style: italic;
+}
+
+.generating-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.generating-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: #6B5CF6;
+  border-radius: 50%;
+  animation: generatingPulse 1.4s ease-in-out infinite both;
+}
+
+.generating-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.generating-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes generatingPulse {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 응답 생성 중일 때 입력창 스타일 - 입력 가능 상태 */
+.input-area.generating .input-container {
+  border-color: #3B82F6; /* 파란색으로 변경 - 입력 가능함을 표시 */
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.input-area.generating .input-container::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 18px;
+  background: linear-gradient(45deg, #3B82F6, #1D4ED8, #3B82F6); /* 파란색 그라데이션 */
+  background-size: 200% 200%;
+  animation: generatingGlow 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+/* 타이핑 중일 때 입력창 스타일 - 배경 효과 제거 */
+.input-area.typing .input-container {
+  /* 초록색 효과 제거 - 기본 스타일 유지 */
+}
+
+/* 타이핑 중 배경 애니메이션 제거 */
+.input-area.typing .input-container::after {
+  display: none; /* 그라데이션 애니메이션 완전 제거 */
+}
+
+/* 입력창 플레이스홀더 개선 */
+.input-area.generating textarea::placeholder {
+  color: #6B7280;
+  font-style: italic;
+}
+
+/* 타이핑 중에는 기본 플레이스홀더 스타일 유지 */
+.input-area.typing textarea::placeholder {
+  color: #9CA3AF; /* 기본 색상 */
+  font-style: normal; /* 기본 스타일 */
+}
+
+/* 입력창 텍스트 색상 유지 */
+.input-area.generating textarea,
+.input-area.typing textarea {
+  color: #1F2937;
+  background: transparent;
+}
+/* 즐겨찾기 인디케이터 */
+.favorite-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  color: #F59E0B;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.chat-item.favorite .favorite-indicator {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+
+.chat-item.favorite:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(251, 191, 36, 0.08) 100%);
+}
+
+.chat-item.favorite.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(251, 191, 36, 0.12) 100%);
+  border-left-color: #D97706;
+}
+
+/* 즐겨찾기 버튼 */
+.favorite-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(156, 163, 175, 0.1);
+  color: #9CA3AF;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.favorite-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  transform: scale(1.05);
+}
+
+.favorite-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  color: #F59E0B;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+.favorite-btn.active:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+  transform: scale(1.05);
+}
+
+/* 즐겨찾기 버튼 애니메이션 */
+.favorite-btn.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: favoriteRipple 0.6s ease-out;
+}
+
+@keyframes favoriteRipple {
+  to {
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+  }
+}
+
+/* 채팅 액션 버튼 순서 조정 */
+.chat-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.chat-actions .favorite-btn {
+  order: 1; /* 즐겨찾기 버튼을 첫 번째로 */
+}
+
+.chat-actions .edit-btn {
+  order: 2; /* 편집 버튼을 두 번째로 */
+}
+
+.chat-actions .delete-btn {
+  order: 3; /* 삭제 버튼을 마지막으로 */
+}
+/* 즐겨찾기 인디케이터 */
+.favorite-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  color: #F59E0B;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.chat-item.favorite .favorite-indicator {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+
+.chat-item.favorite:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(251, 191, 36, 0.08) 100%);
+}
+
+.chat-item.favorite.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(251, 191, 36, 0.12) 100%);
+  border-left-color: #D97706;
+}
+
+/* 즐겨찾기 버튼 */
+.favorite-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(156, 163, 175, 0.1);
+  color: #9CA3AF;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.favorite-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  transform: scale(1.05);
+}
+
+.favorite-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  color: #F59E0B;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+.favorite-btn.active:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+  transform: scale(1.05);
+}
+
+/* 즐겨찾기 버튼 애니메이션 */
+.favorite-btn.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: favoriteRipple 0.6s ease-out;
+}
+
+@keyframes favoriteRipple {
+  to {
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+  }
+}
+
+/* 채팅 액션 버튼 순서 조정 */
+.chat-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.chat-actions .favorite-btn {
+  order: 1; /* 즐겨찾기 버튼을 첫 번째로 */
+}
+
+.chat-actions .edit-btn {
+  order: 2; /* 편집 버튼을 두 번째로 */
+}
+
+.chat-actions .delete-btn {
+  order: 3; /* 삭제 버튼을 마지막으로 */
+}
+/* 즐겨찾기 필터 버튼 */
+.favorites-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 2px solid rgba(156, 163, 175, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  color: #6B7280;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  min-width: 40px;
+  justify-content: center;
+}
+
+.favorites-filter-btn:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.05);
+  color: #F59E0B;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+}
+
+.favorites-filter-btn.active {
+  border-color: #F59E0B;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+  color: #F59E0B;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1), 0 4px 16px rgba(245, 158, 11, 0.2);
+}
+
+.favorites-filter-btn.active:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(251, 191, 36, 0.15) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15), 0 6px 20px rgba(245, 158, 11, 0.25);
+}
+
+.filter-text {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 정렬 컨트롤 레이아웃 개선 */
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sort-control select {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* 반응형 - 모바일에서 필터 버튼 */
+@media (max-width: 768px) {
+  .favorites-filter-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-width: 36px;
+  }
+  
+  .filter-text {
+    font-size: 11px;
+  }
+  
+  .sort-control {
+    gap: 8px;
+  }
+}
+/* 즐겨찾기 채팅 아이템 스타일 - 기본 상태만 다르게 */
+.chat-item.favorite {
+  background: rgba(245, 158, 11, 0.03); /* 매우 연한 황금색 배경 */
+  border-left: 2px solid rgba(245, 158, 11, 0.3); /* 연한 황금색 테두리 */
+}
+
+.chat-item.favorite:hover {
+  background: rgba(245, 158, 11, 0.06); /* 호버 시 약간 진하게 */
+  border-left-color: rgba(245, 158, 11, 0.5);
+}
+
+/* 즐겨찾기 채팅방 호버 시 아이콘 색상도 황금색으로 */
+.chat-item.favorite:hover .chat-icon {
+  color: #F59E0B !important; /* 황금색 아이콘 */
+  transform: scale(1.05);
+}
+
+/* 선택된 즐겨찾기 채팅방 호버 시 아이콘은 흰색 유지 */
+.chat-item.favorite.active:hover .chat-icon {
+  color: white !important;
+  transform: scale(1.05);
+}
+
+/* 선택된 즐겨찾기 채팅방 호버 시 텍스트도 흰색 유지 */
+.chat-item.favorite.active:hover .chat-title,
+.chat-item.favorite.active:hover .chat-preview,
+.chat-item.favorite.active:hover .chat-time {
+  color: white !important;
+}
+
+/* 즐겨찾기 채팅방 호버 시 텍스트 색상도 황금색으로 */
+.chat-item.favorite:hover .chat-title {
+  color: #F59E0B !important; /* 황금색 제목 */
+  font-weight: 600;
+}
+
+.chat-item.favorite:hover .chat-preview {
+  color: #D97706 !important; /* 약간 진한 황금색 미리보기 */
+}
+
+/* 즐겨찾기 채팅방이 선택되었을 때 - 황금색 배경으로 구분 */
+.chat-list .chat-item.favorite.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important; /* 황금색 그라데이션 */
+  border: none !important; /* 기존 테두리 제거 */
+  border-left: 4px solid #F59E0B !important; /* 황금색 왼쪽 테두리만 */
+  color: white !important;
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4) !important; /* 황금색 그림자 */
+}
+
+/* 즐겨찾기 선택 시 호버 효과도 황금색으로 */
+.chat-list .chat-item.favorite.active:hover {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%) !important; /* 더 진한 황금색 */
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.5) !important;
+}
+
+/* 즐겨찾기 선택 시 텍스트 색상도 일반과 동일하게 */
+.chat-item.favorite.active .chat-title,
+.chat-item.favorite.active .chat-preview,
+.chat-item.favorite.active .chat-time {
+  color: white !important;
+}
+
+/* 즐겨찾기 선택 시 아이콘 색상도 일반과 동일하게 */
+.chat-item.favorite.active .chat-icon {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 즐겨찾기 채팅방 호버 시 액션 버튼 표시 */
+.chat-item.favorite:hover .chat-actions {
+  opacity: 1;
+}
+
+/* 즐겨찾기 인디케이터는 선택 시에도 보이도록 */
+.chat-item.favorite.active .favorite-indicator {
+  color: rgba(255, 255, 255, 0.9) !important;
+  opacity: 1;
+}
+/* 날짜별 메시지 그룹 */
+.message-group {
+  margin-bottom: 20px;
+}
+
+/* 날짜 구분선 */
+.date-divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0 16px 0;
+  position: relative;
+}
+
+.date-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(156, 163, 175, 0.3) 20%, rgba(156, 163, 175, 0.3) 80%, transparent 100%);
+}
+
+.date-label {
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(156, 163, 175, 0.2);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  margin: 0 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* 날짜 라벨 호버 효과 */
+.date-label:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(107, 92, 246, 0.3);
+  color: #6B5CF6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* 오늘 날짜 특별 스타일 */
+.date-label.today {
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.1) 0%, rgba(139, 124, 246, 0.1) 100%);
+  border-color: rgba(107, 92, 246, 0.3);
+  color: #6B5CF6;
+  font-weight: 700;
+}
+
+/* 어제 날짜 스타일 */
+.date-label.yesterday {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #F59E0B;
+  font-weight: 700;
+}
+
+/* 반응형 - 모바일에서 날짜 구분선 */
+@media (max-width: 768px) {
+  .date-divider {
+    margin: 20px 0 12px 0;
+  }
+  
+  .date-label {
+    font-size: 11px;
+    padding: 4px 12px;
+    margin: 0 8px;
+  }
+}
+/* 채팅 페이지 색상 강제 설정 - 검은색 배경 문제 해결 */
+.chat-container,
+.sidebar,
+.chat-list,
+.chat-item,
+.chat-item-content,
+.chat-info,
+.chat-title,
+.chat-preview {
+  background-color: #ffffff !important;
+  color: #333333 !important;
+}
+
+/* 사이드바 전체 흰색 배경 강제 */
+.sidebar * {
+  background-color: inherit !important;
+  color: inherit !important;
+}
+
+.chat-item:not(.active) .chat-title,
+.chat-item:not(.active) .chat-preview,
+.chat-item:not(.active) .chat-time {
+  color: #424242 !important;
+}
+
+/* 활성 채팅 아이템은 보라색 유지 */
+.chat-item.active {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%) !important;
+  color: white !important;
+}
+
+.chat-item.active .chat-title,
+.chat-item.active .chat-preview,
+.chat-item.active .chat-time,
+.chat-item.active .chat-icon {
+  color: white !important;
+}
+
+/* 사이드바 색상 문제 해결 */
+.sidebar {
+  background-color: #ffffff !important;
+}
+
+.sidebar-header {
+  background-color: transparent !important;
+}
+
+.sidebar-footer {
+  background-color: transparent !important;
+}
+
+.chat-list {
+  background-color: transparent !important;
+}
+
+/* 새 채팅 버튼 색상 복구 */
+.new-chat-btn {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.new-chat-btn:hover {
+  background: linear-gradient(135deg, #5B4CE6 0%, #7B6CF6 100%) !important;
+}
+
+/* DATORY 로고 색상 흰색으로 변경 */
+.sidebar-header h2.logo {
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-clip: unset !important;
+}
+
+/* 사용자 인사말 색상 복구 및 한 줄 정렬 */
+.user-greeting {
+  color: #374151 !important;
+  background-color: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
+/* 사용자 인사말 컨테이너 */
+.user-info,
+.user-welcome,
+.sidebar-user-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
+/* 이모티콘과 텍스트 한 줄 정렬 */
+.user-greeting span,
+.user-greeting .emoji,
+.user-info span,
+.user-info .emoji {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+}
+
+/* home-btn, 로그아웃 버튼 색상 수정 - 강력한 선택자 */
+.sidebar .home-btn,
+.sidebar .logout-btn,
+.sidebar-footer .home-btn,
+.sidebar-footer .logout-btn {
+  background-color: #6B5CF6 !important;
+  color: #ffffff !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.sidebar .home-btn:hover,
+.sidebar .logout-btn:hover,
+.sidebar-footer .home-btn:hover,
+.sidebar-footer .logout-btn:hover {
+  background-color: #5B4CE6 !important;
+  color: #ffffff !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.sidebar .home-btn:focus,
+.sidebar .logout-btn:focus,
+.sidebar-footer .home-btn:focus,
+.sidebar-footer .logout-btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+/* home-btn 내부 텍스트 강제 흰색 - 더 구체적인 선택자 */
+.sidebar .home-btn,
+.sidebar .home-btn *,
+.sidebar .home-btn span,
+.sidebar .home-btn a,
+.sidebar .logout-btn,
+.sidebar .logout-btn *,
+.sidebar .logout-btn span,
+.sidebar .logout-btn a,
+.sidebar-footer .home-btn,
+.sidebar-footer .home-btn *,
+.sidebar-footer .logout-btn,
+.sidebar-footer .logout-btn * {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+/* 홈 버튼과 로그아웃 버튼 아이콘 스타일 */
+.sidebar .home-btn svg,
+.sidebar .logout-btn svg,
+.sidebar-footer .home-btn svg,
+.sidebar-footer .logout-btn svg {
+  background-color: transparent !important;
+  background: none !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  margin-right: 6px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* 채팅 아이템 액션 버튼들 색상 복구 */
+.chat-actions button {
+  background-color: #f3f4f6 !important;
+  color: #6b7280 !important;
+  border: none !important;
+}
+
+.chat-actions button:hover {
+  background-color: #e5e7eb !important;
+  color: #374151 !important;
+}
+
+/* 활성 채팅 아이템의 액션 버튼들 */
+.chat-item.active .chat-actions button {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.chat-item.active .chat-actions button:hover {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+}
+/* 채팅 아이템 선택 시 깜빡임 현상 해결 */
+.chat-item {
+  transition: all 0.2s ease-in-out !important;
+  will-change: background-color, color, transform !important;
+}
+
+/* 활성 채팅 아이템 부드러운 전환 */
+.chat-item.active {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%) !important;
+  color: white !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.chat-item.active .chat-title,
+.chat-item.active .chat-preview,
+.chat-item.active .chat-time,
+.chat-item.active .chat-icon {
+  color: white !important;
+  transition: color 0.2s ease-in-out !important;
+}
+
+/* 비활성 채팅 아이템 부드러운 전환 */
+.chat-item:not(.active) {
+  /* background-color: #ffffff !important; */
+  color: #333333 !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.chat-item:not(.active) .chat-title,
+.chat-item:not(.active) .chat-preview,
+.chat-item:not(.active) .chat-time {
+  color: #424242 !important;
+  transition: color 0.2s ease-in-out !important;
+}
+
+/* 깜빡임 방지를 위한 강제 설정 */
+.chat-item * {
+  transition: color 0.2s ease-in-out !important;
+}
+
+/* 즐겨찾기 채팅 아이템도 부드러운 전환 */
+.chat-item.favorite.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.chat-item.favorite.active .chat-title,
+.chat-item.favorite.active .chat-preview,
+.chat-item.favorite.active .chat-time,
+.chat-item.favorite.active .chat-icon {
+  color: white !important;
+  transition: color 0.2s ease-in-out !important;
+}
+/* 사용자 메시지에서 이름과 아이콘을 말풍선 위쪽 오른쪽으로 이동 */
+.message.user {
+  align-self: flex-end !important;
+  margin-left: auto !important;
+  display: flex !important;
+  flex-direction: column !important; /* 세로 배치 */
+  align-items: flex-end !important; /* 오른쪽 정렬 */
+  max-width: 75% !important;
+  gap: 4px !important; /* 간격을 줄여서 헤더를 말풍선에 더 가깝게 */
+}
+
+/* 사용자 메시지 헤더를 위쪽 오른쪽에 */
+.message.user .message-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  order: 1 !important; /* 헤더를 위에 */
+  justify-content: flex-end !important; /* 오른쪽 정렬 */
+  margin-bottom: 2px !important; /* 살짝 아래로 내리기 위한 여백 */
+}
+
+/* 사용자 메시지 말풍선을 아래쪽에 */
+.message.user .message-bubble {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%) !important;
+  color: white !important;
+  border-radius: 18px !important;
+  padding: 15px 18px !important;
+  box-shadow: 0 2px 8px rgba(107, 92, 246, 0.2) !important;
+  order: 2 !important; /* 말풍선을 아래에 */
+}
+
+.message.user .message-avatar {
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%) !important;
+  color: white !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.message.user .message-name {
+  color: #6B5CF6 !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  text-align: right !important;
+}

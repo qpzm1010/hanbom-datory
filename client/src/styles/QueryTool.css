@@ -1,0 +1,333 @@
+.query-tool {
+  display: flex;
+  gap: 1.5rem;
+  height: 100%;
+  position: relative;
+}
+
+/* 에디터 섹션 */
+.editor-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.editor-header h3 {
+  color: #111827;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-button {
+  padding: 0.5rem 1rem;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.action-button:disabled {
+  background: #e5e7eb;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.action-button.active {
+  background: #4338ca;
+}
+
+.editor-container {
+  background: #1e1e1e;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* CodeMirror 커스텀 스타일 */
+.cm-editor {
+  font-family: 'Fira Code', monospace !important;
+  font-size: 0.875rem !important;
+}
+
+.cm-line {
+  padding: 0.25rem 0.5rem !important;
+}
+
+/* 결과 섹션 */
+.results-section {
+  margin-top: 1.5rem;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.results-header {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.results-header h3 {
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.execution-time {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.results-container {
+  overflow-x: auto;
+}
+
+.results-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.results-container th {
+  background: #f9fafb;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.results-container td {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.results-container tr:last-child td {
+  border-bottom: none;
+}
+
+.results-container tr:hover td {
+  background: #f9fafb;
+}
+
+.affected-rows {
+  padding: 1rem;
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+/* 히스토리 사이드바 */
+.history-sidebar {
+  width: 300px;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.history-tabs {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  color: #4f46e5;
+}
+
+.tab-button.active {
+  color: #4f46e5;
+  border-bottom: 2px solid #4f46e5;
+}
+
+.history-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+/* 저장된 쿼리 아이템 */
+.saved-query-item {
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.saved-query-item:hover {
+  border-color: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.query-name {
+  display: block;
+  color: #111827;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.query-preview {
+  display: block;
+  color: #6b7280;
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.query-timestamp {
+  display: block;
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+/* 히스토리 아이템 */
+.history-item {
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  border-color: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.history-item.success {
+  border-left: 3px solid #10b981;
+}
+
+.history-item.error {
+  border-left: 3px solid #ef4444;
+}
+
+.history-query-preview {
+  color: #111827;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.history-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-timestamp {
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.history-status {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.history-status.success {
+  color: #10b981;
+}
+
+.history-status.error {
+  color: #ef4444;
+}
+
+.history-error {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+/* 에러 메시지 */
+.error-message {
+  padding: 0.75rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.error-icon {
+  color: #ef4444;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1024px) {
+  .query-tool {
+    flex-direction: column;
+  }
+
+  .history-sidebar {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .editor-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .editor-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .action-button {
+    flex: 1;
+  }
+}

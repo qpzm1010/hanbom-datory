@@ -1,0 +1,333 @@
+/* 로그인 페이지 CSS */
+
+.login-container {
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 50%, #f5f7ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-box {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(107, 92, 246, 0.15);
+  overflow: hidden;
+  border: 1px solid rgba(107, 92, 246, 0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.login-box.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.logo-section {
+  width: 50%;
+  background: linear-gradient(135deg, rgba(107, 92, 246, 0.05) 0%, rgba(248, 249, 255, 0.8) 100%);
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.logo-section img {
+  width: 300px;
+  height: auto;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 4px 12px rgba(107, 92, 246, 0.1));
+}
+
+.logo-section img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 16px rgba(107, 92, 246, 0.2));
+}
+
+.form-section {
+  width: 50%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #666;
+  font-weight: 400;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-input {
+  padding: 10px 12px;
+  border: 2px solid rgba(107, 92, 246, 0.1);
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.8);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: rgba(107, 92, 246, 0.3);
+  box-shadow: 0 0 0 3px rgba(107, 92, 246, 0.1);
+  background: #fff;
+}
+
+.login-button {
+  background-color: rgb(60, 64, 153);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.2);
+  transform: translateY(0);
+  width: 100%;
+  min-height: 44px;
+}
+
+.login-button:hover {
+  background: linear-gradient(135deg, #5B4CF0 0%, #7B6CF0 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(107, 92, 246, 0.3);
+}
+
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.2);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+.register-link a {
+  color: #6B5CF6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+  color: #5B4CF0;
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 10px;
+  text-align: center;
+  padding: 10px;
+  background: #ffeaea;
+  border-radius: 6px;
+  border: 1px solid #f5c6cb;
+}
+
+/* 모바일 최적화 */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 10px;
+    min-height: 100vh;
+    align-items: stretch;
+  }
+  
+  .login-box {
+    flex-direction: column;
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+  
+  .logo-section {
+    width: 100%;
+    min-height: 30vh;
+    padding: 20px;
+    flex-shrink: 0;
+  }
+  
+  .logo-section img {
+    width: 180px;
+    max-width: 80%;
+  }
+  
+  .form-section {
+    width: 100%;
+    padding: 30px 20px;
+    flex: 1;
+    justify-content: flex-start;
+  }
+  
+  .login-title {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  
+  .login-subtitle {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .login-form {
+    gap: 20px;
+  }
+  
+  .form-group label {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .form-input {
+    padding: 14px 16px;
+    font-size: 16px; /* iOS 줌 방지 */
+    border-radius: 8px;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+  
+  .login-button {
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 8px;
+    min-height: 52px; /* 터치 친화적 */
+    margin-top: 10px;
+  }
+  
+  .register-link {
+    font-size: 14px;
+    margin-top: 20px;
+  }
+  
+  .error-message {
+    font-size: 14px;
+    padding: 12px;
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 5px;
+  }
+  
+  .logo-section {
+    min-height: 25vh;
+    padding: 15px;
+  }
+  
+  .logo-section img {
+    width: 150px;
+  }
+  
+  .form-section {
+    padding: 25px 15px;
+  }
+  
+  .login-title {
+    font-size: 18px;
+  }
+  
+  .login-subtitle {
+    font-size: 13px;
+  }
+  
+  .form-input {
+    padding: 12px 14px;
+    font-size: 16px;
+    min-height: 44px;
+  }
+  
+  .login-button {
+    padding: 14px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  
+  .register-link {
+    font-size: 13px;
+  }
+}
+
+/* 아주 작은 화면 */
+@media (max-width: 360px) {
+  .logo-section {
+    min-height: 20vh;
+    padding: 10px;
+  }
+  
+  .logo-section img {
+    width: 120px;
+  }
+  
+  .form-section {
+    padding: 20px 12px;
+  }
+  
+  .login-title {
+    font-size: 16px;
+  }
+  
+  .form-input {
+    padding: 10px 12px;
+    font-size: 16px;
+    min-height: 42px;
+  }
+  
+  .login-button {
+    padding: 12px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}

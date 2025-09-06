@@ -1,0 +1,61 @@
+/* 날짜 구분선 스타일 */
+.date-separator {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  padding: 0 20px;
+}
+
+.date-separator-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 0, 0, 0.1) 20%, 
+    rgba(0, 0, 0, 0.1) 80%, 
+    transparent 100%
+  );
+}
+
+.date-separator-text {
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* 다크 모드 대응 (향후 확장용) */
+@media (prefers-color-scheme: dark) {
+  .date-separator-line {
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.2) 20%, 
+      rgba(255, 255, 255, 0.2) 80%, 
+      transparent 100%
+    );
+  }
+  
+  .date-separator-text {
+    color: #ccc;
+    background: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .date-separator {
+    margin: 16px 0;
+    padding: 0 16px;
+  }
+  
+  .date-separator-text {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}

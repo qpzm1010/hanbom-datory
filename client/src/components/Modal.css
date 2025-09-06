@@ -1,0 +1,350 @@
+/* 개선된 모달 스타일 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-container {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+  position: relative;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 모달 헤더 */
+.modal-header {
+  padding: 24px 24px 16px 24px;
+  border-bottom: 1px solid rgba(107, 92, 246, 0.1);
+  position: relative;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(107, 92, 246, 0.1);
+  border-radius: 50%;
+  color: #6B5CF6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-size: 16px;
+}
+
+.modal-close-btn:hover {
+  background: rgba(107, 92, 246, 0.2);
+  transform: scale(1.1);
+}
+
+.modal-title-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 40px;
+}
+
+.modal-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.modal-icon.info {
+  background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+  color: white;
+}
+
+.modal-icon.success {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+}
+
+.modal-icon.error {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  color: white;
+}
+
+.modal-icon.warning {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: white;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* 모달 바디 */
+.modal-body {
+  padding: 20px 24px 24px 24px;
+}
+
+.modal-message {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4B5563;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* 모달 푸터 */
+.modal-footer {
+  padding: 16px 24px 24px 24px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(107, 92, 246, 0.05);
+}
+
+/* 모달 버튼 스타일 */
+.modal-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.modal-btn:hover::before {
+  left: 100%;
+}
+
+.modal-btn.primary {
+  background: linear-gradient(135deg, #6B5CF6, #8B7CF6);
+  color: white;
+  box-shadow: 0 4px 12px rgba(107, 92, 246, 0.3);
+}
+
+.modal-btn.primary:hover {
+  background: linear-gradient(135deg, #5B4CE6, #7B6CF6);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(107, 92, 246, 0.4);
+}
+
+.modal-btn.secondary {
+  background: #F3F4F6;
+  color: #6B7280;
+  border: 1px solid #E5E7EB;
+}
+
+.modal-btn.secondary:hover {
+  background: #E5E7EB;
+  color: #4B5563;
+  transform: translateY(-1px);
+}
+
+.modal-btn.danger {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.modal-btn.danger:hover {
+  background: linear-gradient(135deg, #DC2626, #B91C1C);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+.modal-btn.success {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.modal-btn.success:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* 로딩 상태 */
+.modal-btn.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.modal-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+  
+  .modal-container {
+    border-radius: 16px;
+    max-height: 95vh;
+  }
+  
+  .modal-header {
+    padding: 20px 20px 16px 20px;
+  }
+  
+  .modal-body {
+    padding: 16px 20px 20px 20px;
+  }
+  
+  .modal-footer {
+    padding: 12px 20px 20px 20px;
+    flex-direction: column-reverse;
+  }
+  
+  .modal-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .modal-title {
+    font-size: 18px;
+  }
+  
+  .modal-message {
+    font-size: 15px;
+  }
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+  .modal-container {
+    background: #1F2937;
+    color: #F9FAFB;
+  }
+  
+  .modal-header {
+    border-bottom-color: rgba(107, 92, 246, 0.2);
+  }
+  
+  .modal-title {
+    color: #F9FAFB;
+  }
+  
+  .modal-message {
+    color: #D1D5DB;
+  }
+  
+  .modal-footer {
+    border-top-color: rgba(107, 92, 246, 0.1);
+  }
+  
+  .modal-btn.secondary {
+    background: #374151;
+    color: #D1D5DB;
+    border-color: #4B5563;
+  }
+  
+  .modal-btn.secondary:hover {
+    background: #4B5563;
+    color: #F9FAFB;
+  }
+}
+/* 키보드 힌트 스타일 */
+.key-hint {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: 6px;
+  padding: 2px 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  font-weight: normal;
+}
+
+.modal-keyboard-hints {
+  width: 100%;
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-keyboard-hints span {
+  font-size: 11px;
+  color: #6B7280;
+  opacity: 0.8;
+}
+
+/* 버튼 호버 시 키 힌트 강조 */
+.modal-btn:hover .key-hint {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.3);
+}

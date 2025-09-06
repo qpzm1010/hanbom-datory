@@ -1,0 +1,258 @@
+/* Register 페이지 모바일 최적화 CSS */
+
+/* 기본 스타일 */
+.register-container {
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 50%, #f5f7ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-box.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.register-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 8px 20px rgba(107, 92, 246, 0.15);
+  border: 1px solid rgba(107, 92, 246, 0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.register-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.register-subtitle {
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: #666;
+  text-align: center;
+  font-weight: 400;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(107, 92, 246, 0.1);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.8);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: #6B5CF6;
+  box-shadow: 0 0 0 3px rgba(107, 92, 246, 0.1);
+  background: #fff;
+}
+
+.register-button {
+  width: 100%;
+  background: linear-gradient(135deg, #6B5CF6 0%, #8B7CF6 100%);
+  color: white;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.2);
+  transform: translateY(0);
+  margin-top: 8px;
+}
+
+.register-button:hover {
+  background: linear-gradient(135deg, #5B4CF0 0%, #7B6CF0 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(107, 92, 246, 0.3);
+}
+
+.register-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(107, 92, 246, 0.2);
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.login-link a {
+  color: #6B5CF6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+  color: #5B4CF0;
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 8px;
+  text-align: center;
+  padding: 10px;
+  background: #ffeaea;
+  border-radius: 6px;
+  border: 1px solid #f5c6cb;
+}
+
+/* 모바일 최적화 */
+@media (max-width: 768px) {
+  .register-container {
+    padding: 15px;
+  }
+  
+  .register-box {
+    width: 100%;
+    max-width: none;
+    padding: 24px;
+    border-radius: 12px;
+  }
+  
+  .register-title {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  
+  .register-subtitle {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  
+  .form-group {
+    margin-bottom: 16px;
+  }
+  
+  .form-group label {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  
+  .form-group input {
+    padding: 12px 14px;
+    font-size: 16px; /* iOS 줌 방지 */
+    border-radius: 6px;
+  }
+  
+  .register-button {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 6px;
+    min-height: 48px; /* 터치 친화적 */
+  }
+  
+  .login-link {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  
+  .error-message {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 10px;
+  }
+  
+  .register-box {
+    padding: 20px;
+  }
+  
+  .register-title {
+    font-size: 20px;
+  }
+  
+  .register-subtitle {
+    font-size: 12px;
+  }
+  
+  .form-group {
+    margin-bottom: 14px;
+  }
+  
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  
+  .register-button {
+    padding: 12px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+  
+  .login-link {
+    font-size: 12px;
+  }
+}
+
+/* 아주 작은 화면 */
+@media (max-width: 320px) {
+  .register-container {
+    padding: 8px;
+  }
+  
+  .register-box {
+    padding: 16px;
+  }
+  
+  .register-title {
+    font-size: 18px;
+  }
+  
+  .form-group input {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+  
+  .register-button {
+    padding: 10px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+}
